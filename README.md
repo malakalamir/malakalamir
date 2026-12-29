@@ -19,9 +19,19 @@ I'm a software engineer based in Cairo, Egypt, with a background in Computer Sci
 
 I enjoy building applications that combine software engineering and machine learning, particularly in education, computer vision and interactive experiences.
 
-For my graduation project, **Nōesis**, I worked on an AI-powered study assistant that turns course materials into summaries, quizzes and flashcards.
-
 I'm currently revisiting my university projects, improving their architecture and building new features.
+
+## Featured graduation project · Noēsis
+
+[![Noēsis, a study assistant built around students’ own course materials](https://raw.githubusercontent.com/malakalamir/malakalamir/main/projects/noesis/cover.png)](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis.md)
+
+Can you remember the definition of a stack and still get the first question wrong? Our team built **Noēsis** so students can test what they remember, review a mistake and ask a tutor about it using their own lecture notes.
+
+I named the product, designed its visual identity and first interface in Figma, and worked across the React frontend with my teammates. I took primary responsibility for the **flashcard and quiz backends** and contributed to the AI tutor.
+
+[**Read my case study**](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis.md) · [Watch the demo (1:17)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/demo.mp4)
+
+---
 
 ## Technical Skills
 
@@ -59,7 +69,6 @@ SQL · Camunda · BPMN · DMN · Splunk
 
 | Project | Description | Technologies |
 | :--- | :--- | :--- |
-| **Nōesis** | AI study assistant that generates learning materials from uploaded documents. | Python, OCR, RAG |
 | **Facial Expression Recognition** | Real-time facial expression classification using a webcam. | Python, TensorFlow, OpenCV |
 | **Car Sales & Rental Platform** | Database-driven website for selling and renting vehicles. | PHP, JavaScript, SQL |
 | **Adaptive Learning Workflows** | Automated learning paths based on decision rules. | Camunda, BPMN, DMN |
