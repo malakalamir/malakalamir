@@ -1,0 +1,593 @@
+{
+  "node": "v24.24.0",
+  "mode": "keyword fallback, single material, no generation",
+  "intervals": [
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      3,
+      3,
+      2
+    ],
+    [
+      1,
+      0.042,
+      0
+    ]
+  ],
+  "events": [
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 3
+      },
+      "status": 200
+    },
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 3
+      },
+      "status": 200
+    },
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 1
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/1/attempt",
+      "body": {},
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 1,
+        "selected_idx": 0
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 1,
+        "selected_idx": 2
+      },
+      "status": 409,
+      "error": "answer_already_submitted"
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 2,
+        "selected_idx": 0
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/finish",
+      "body": {},
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/finish",
+      "body": {},
+      "status": 409,
+      "error": "attempt_already_finished"
+    }
+  ],
+  "saved": 50,
+  "wrong": 1,
+  "passages": {
+    "stack": "A stack removes the latest item first. Push adds an item and pop removes it. Undo history follows LIFO order.",
+    "queue": "A queue processes arrivals in FIFO order. Enqueue at the back and dequeue at the front. A printer serves the oldest job first.",
+    "array": "An array stores elements in contiguous memory. An index provides constant time access.",
+    "hashing": "A hash table maps keys to buckets. A collision occurs when keys share a bucket.",
+    "tree": "A binary search tree stores smaller values in the left subtree and larger values in the right subtree.",
+    "encapsulation": "Encapsulation protects private fields. Public methods control changes to object state."
+  },
+  "rankings": [
+    {
+      "query": "How would a text editor undo the latest typing?",
+      "expected": "stack",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.445
+        },
+        {
+          "label": "queue",
+          "score": 0.125
+        },
+        {
+          "label": "tree",
+          "score": 0.125
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "Which data structure has FIFO behaviour?",
+      "expected": "queue",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.20166666666666666
+        },
+        {
+          "label": "hashing",
+          "score": 0.20166666666666666
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "Does an index allow constant time reads?",
+      "expected": "array",
+      "ranked": [
+        {
+          "label": "array",
+          "score": 0.6764285714285714
+        },
+        {
+          "label": "stack",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "queue",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "tree",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "What is a collision between keys?",
+      "expected": "hashing",
+      "ranked": [
+        {
+          "label": "hashing",
+          "score": 0.6699999999999999
+        },
+        {
+          "label": "stack",
+          "score": 0.2
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "What belongs on the right of a binary search tree?",
+      "expected": "tree",
+      "ranked": [
+        {
+          "label": "tree",
+          "score": 0.4127272727272727
+        },
+        {
+          "label": "queue",
+          "score": 0.09090909090909091
+        },
+        {
+          "label": "stack",
+          "score": 0.045454545454545456
+        },
+        {
+          "label": "array",
+          "score": 0.045454545454545456
+        },
+        {
+          "label": "hashing",
+          "score": 0.045454545454545456
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.045454545454545456
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "What lets methods control changes to fields?",
+      "expected": "encapsulation",
+      "ranked": [
+        {
+          "label": "encapsulation",
+          "score": 0.8542857142857143
+        },
+        {
+          "label": "stack",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "array",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "hashing",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "tree",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "queue",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "I need to take the newest arrival out first",
+      "expected": "stack",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.445
+        },
+        {
+          "label": "stack",
+          "score": 0.41000000000000003
+        },
+        {
+          "label": "tree",
+          "score": 0.25
+        },
+        {
+          "label": "array",
+          "score": 0.125
+        },
+        {
+          "label": "hashing",
+          "score": 0.125
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.125
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "How can we process requests in their arrival order?",
+      "expected": "queue",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.5494444444444444
+        },
+        {
+          "label": "stack",
+          "score": 0.1461111111111111
+        },
+        {
+          "label": "array",
+          "score": 0.1111111111111111
+        },
+        {
+          "label": "tree",
+          "score": 0.1111111111111111
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "What stores consecutive items side by side in RAM?",
+      "expected": "array",
+      "ranked": [
+        {
+          "label": "array",
+          "score": 0.25722222222222224
+        },
+        {
+          "label": "tree",
+          "score": 0.25722222222222224
+        },
+        {
+          "label": "queue",
+          "score": 0.1111111111111111
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "Which structure looks up a value using its key?",
+      "expected": "hashing",
+      "ranked": [
+        {
+          "label": "hashing",
+          "score": 0.16
+        },
+        {
+          "label": "tree",
+          "score": 0.16
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "How do I choose a branch by comparing numbers?",
+      "expected": "tree",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "How do I restrict who can modify an object's internal state?",
+      "expected": "encapsulation",
+      "ranked": [
+        {
+          "label": "encapsulation",
+          "score": 0.24647058823529414
+        },
+        {
+          "label": "stack",
+          "score": 0.11764705882352941
+        },
+        {
+          "label": "queue",
+          "score": 0.058823529411764705
+        },
+        {
+          "label": "array",
+          "score": 0.058823529411764705
+        },
+        {
+          "label": "tree",
+          "score": 0.058823529411764705
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "Which algorithm finds the shortest route between cities?",
+      "expected": null,
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.125
+        },
+        {
+          "label": "queue",
+          "score": 0.125
+        },
+        {
+          "label": "tree",
+          "score": 0.125
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "What is the capital of Kenya?",
+      "expected": null,
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.3333333333333333
+        },
+        {
+          "label": "queue",
+          "score": 0.16666666666666666
+        },
+        {
+          "label": "hashing",
+          "score": 0.16666666666666666
+        },
+        {
+          "label": "tree",
+          "score": 0.16666666666666666
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "How do I train a neural network?",
+      "expected": null,
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.2
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "How do I sort a list using merge sort?",
+      "expected": null,
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    }
+  ]
+}

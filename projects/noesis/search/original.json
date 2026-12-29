@@ -1,0 +1,469 @@
+{
+  "node": "v24.24.0",
+  "mode": "keyword fallback, single material, no generation",
+  "intervals": [
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      3,
+      3,
+      2
+    ],
+    [
+      1,
+      0.042,
+      0
+    ]
+  ],
+  "events": [
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 3
+      },
+      "status": 200
+    },
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 3
+      },
+      "status": 200
+    },
+    {
+      "route": "flashcards/1/review",
+      "body": {
+        "rating": 1
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/1/attempt",
+      "body": {},
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 1,
+        "selected_idx": 0
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 1,
+        "selected_idx": 2
+      },
+      "status": 409,
+      "error": "answer_already_submitted"
+    },
+    {
+      "route": "quizzes/attempts/1/answer",
+      "body": {
+        "question_id": 2,
+        "selected_idx": 0
+      },
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/finish",
+      "body": {},
+      "status": 200
+    },
+    {
+      "route": "quizzes/attempts/1/finish",
+      "body": {},
+      "status": 409,
+      "error": "attempt_already_finished"
+    }
+  ],
+  "saved": 50,
+  "wrong": 1,
+  "passages": {
+    "stack": "A stack removes the latest item first. Push adds an item and pop removes it. Undo history follows LIFO order.",
+    "queue": "A queue processes arrivals in FIFO order. Enqueue at the back and dequeue at the front. A printer serves the oldest job first.",
+    "array": "An array stores elements in contiguous memory. An index provides constant time access.",
+    "hashing": "A hash table maps keys to buckets. A collision occurs when keys share a bucket.",
+    "tree": "A binary search tree stores smaller values in the left subtree and larger values in the right subtree.",
+    "encapsulation": "Encapsulation protects private fields. Public methods control changes to object state."
+  },
+  "rankings": [
+    {
+      "query": "Which stack operation removes an item?",
+      "expected": "stack",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.6932352941176471
+        },
+        {
+          "label": "queue",
+          "score": 0.23529411764705882
+        },
+        {
+          "label": "array",
+          "score": 0.11764705882352941
+        },
+        {
+          "label": "tree",
+          "score": 0.11764705882352941
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.058823529411764705
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "How does a printer queue serve jobs?",
+      "expected": "queue",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.736578947368421
+        },
+        {
+          "label": "stack",
+          "score": 0.15789473684210525
+        },
+        {
+          "label": "array",
+          "score": 0.05263157894736842
+        },
+        {
+          "label": "tree",
+          "score": 0.05263157894736842
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "Where are array elements stored?",
+      "expected": "array",
+      "ranked": [
+        {
+          "label": "array",
+          "score": 0.42294117647058826
+        },
+        {
+          "label": "hashing",
+          "score": 0.09382352941176471
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "Why can two keys share a bucket?",
+      "expected": "hashing",
+      "ranked": [
+        {
+          "label": "hashing",
+          "score": 0.605
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "Which subtree contains smaller values?",
+      "expected": "tree",
+      "ranked": [
+        {
+          "label": "tree",
+          "score": 0.3192857142857143
+        },
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "How do private fields protect object state?",
+      "expected": "encapsulation",
+      "ranked": [
+        {
+          "label": "encapsulation",
+          "score": 0.5321428571428571
+        },
+        {
+          "label": "stack",
+          "score": 0.07142857142857142
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        }
+      ],
+      "tier": "strong"
+    },
+    {
+      "query": "What could reverse my most recent edit?",
+      "expected": "stack",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "Who gets served at the front of a waiting line?",
+      "expected": "queue",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.3683333333333333
+        },
+        {
+          "label": "stack",
+          "score": 0.2222222222222222
+        },
+        {
+          "label": "tree",
+          "score": 0.1111111111111111
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.1111111111111111
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "How can I read the fifth slot directly?",
+      "expected": "array",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "queue",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "tree",
+          "score": 0.14285714285714285
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "What happens when two identifiers end up in the same location?",
+      "expected": "hashing",
+      "ranked": [
+        {
+          "label": "queue",
+          "score": 0.18181818181818182
+        },
+        {
+          "label": "tree",
+          "score": 0.18181818181818182
+        },
+        {
+          "label": "hashing",
+          "score": 0.12590909090909091
+        },
+        {
+          "label": "stack",
+          "score": 0.09090909090909091
+        },
+        {
+          "label": "array",
+          "score": 0.09090909090909091
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "moderate"
+    },
+    {
+      "query": "Where would I look for a bigger number?",
+      "expected": "tree",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0
+        },
+        {
+          "label": "queue",
+          "score": 0
+        },
+        {
+          "label": "array",
+          "score": 0
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        },
+        {
+          "label": "tree",
+          "score": 0
+        },
+        {
+          "label": "encapsulation",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    },
+    {
+      "query": "Why hide internal details behind an interface?",
+      "expected": "encapsulation",
+      "ranked": [
+        {
+          "label": "stack",
+          "score": 0.06666666666666667
+        },
+        {
+          "label": "queue",
+          "score": 0.06666666666666667
+        },
+        {
+          "label": "array",
+          "score": 0.06666666666666667
+        },
+        {
+          "label": "tree",
+          "score": 0.06666666666666667
+        },
+        {
+          "label": "encapsulation",
+          "score": 0.06666666666666667
+        },
+        {
+          "label": "hashing",
+          "score": 0
+        }
+      ],
+      "tier": "weak"
+    }
+  ]
+}

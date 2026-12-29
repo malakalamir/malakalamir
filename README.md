@@ -31,6 +31,8 @@ I named the product, designed its visual identity and first interface in Figma, 
 
 [**Read my case study**](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis.md) · [Engineering notes and tests](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis/engineering.md) · [Watch the demo (1:08)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/demo.mp4) · [Team film (2:09)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/film.mp4)
 
+[**Try lecture search and inspect the code**](https://github.com/malakalamir/malakalamir/tree/main/projects/noesis/search) · See which words change the top result, including a case the search gets wrong.
+
 ---
 
 ## Technical Skills

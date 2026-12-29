@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noēsis · Lecture search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 83% 12%,#301b60,transparent 60%),radial-gradient(ellipse at 0 60%,#0f2a5d,transparent 55%),#080c21;color:#f4f5ff;font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{width:min(940px,92%);margin:auto;padding:30px 0}header,article>div,label,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header,footer{color:#b8c6eb;font-size:14px;border-bottom:1px solid #ffffff26;padding-bottom:18px}header b{font:30px Georgia;color:white}h1{font:normal clamp(35px,5vw,54px)/1.1 Georgia;margin:38px 0 12px}p{margin:6px 0 18px;color:#c7ceeb}label{font-weight:600}input,button{font:inherit;border-radius:12px;color:inherit;border:1px solid #818ec277;background:#141b38;padding:10px 14px}input{display:block;width:100%;font-size:18px;background:#090f29;padding:15px;margin:9px 0 14px}button{font-size:14px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#353469;border-color:#bcafff}button:focus-visible,input:focus{outline:3px solid #84dfff}nav{display:flex;flex-wrap:wrap;gap:7px}#status{margin:26px 0 14px;color:#93e2ff;font-weight:bold}section{display:grid;grid-template-columns:1fr 1fr;gap:13px}article{background:#101631db;border:1px solid #7b89bb55;border-radius:17px;padding:18px}article.best{border-color:#91d8ff;background:linear-gradient(125deg,#173966,#231947)}article b{text-transform:capitalize;font-size:19px}article span{color:#b6dfff;font-variant-numeric:tabular-nums}article p{font-size:15px;margin:12px 0}small{color:#c1bafd}i{display:block;height:4px;border-radius:5px;background:linear-gradient(90deg,#7ce3fa,#b093ff);margin-top:9px}details{margin:20px 0;color:#bfc9ec}summary{cursor:pointer}footer{border-top:1px solid #ffffff26;border-bottom:0;padding-top:16px}@media(max-width:640px){section{grid-template-columns:1fr}main{padding:16px 0}h1{margin-top:24px}header,footer{font-size:12px}}
+</style>
+<main><header><b>Noēsis</b><span>Lecture search · Offline</span></header>
+<h1>Which passage fits?</h1><p>Try a question in your own words. See which terms lead back to six computer science notes.</p>
+<label for="q">Your question</label><input id="q" maxlength="240" autocomplete="off">
+<nav aria-label="Example questions"></nav><div id="status" role="status"></div><section aria-label="Ranked passages"></section>
+<details><summary>How to read the scores</summary><p>The score measures how much of the question matches a passage. Rare terms count more. A related term gets 65% of the weight of an exact match. A tie or zero score leaves the question unresolved. A high score can still be wrong. Try “Known miss” and compare newest with oldest.</p><p>This local search demo uses the English keyword fallback. No language model runs, and your question stays in this browser.</p></details>
+<footer><span>Malak Alamir · Noēsis</span><span>Graduation project</span></footer></main>
+<script>
+'use strict';
+// Pure lexical ranking for short English computing lectures. No network or dependencies.
+const ignored = new Set(('a an and are as at be by can could did do does for from had has have how i if in into is it its me of on or our should that the their there these they this to was we what when where which who why will with would you your').split(' '));
+const families = [
+  'newest latest recent', 'oldest earliest', 'modify change alter', 'conceal hide hiding private',
+  'internal inside', 'protect restrict guard', 'ram memory', 'consecutive contiguous adjacent',
+  'position index slot', 'bucket bin', 'bigger larger greater', 'smaller lesser lower',
+  'identifier key', 'serve process', 'undo revert reverse', 'line queue', 'edit history',
+  'remove delete', 'insert add', 'lookup access read', 'arrival arrive', 'object instance'
+];
+function stem(word) {
+  if (word.length > 5 && word.endsWith('ies')) return word.slice(0,-3)+'y';
+  if (word.length > 3 && word.endsWith('s') && !/(ss|us|is)$/.test(word)) return word.slice(0,-1);
+  return word;
+}
+const aliases = new Map();
+for (const family of families) {
+  const group = family.split(' ').map(stem);
+  for (const term of group) aliases.set(term,group);
+}
+function tokens(text) {
+  return new Set((String(text).toLowerCase().match(/[a-z0-9]+/g) || [])
+    .filter(w=>w.length>1 && !ignored.has(w)).map(stem));
+}
+function rank(query, passages) {
+  const terms = [...tokens(query)];
+  const documents = passages.map(tokens);
+  const weights = terms.map(t=>{
+    const df = documents.reduce((n,d)=>n+Number(d.has(t)),0);
+    return 1+Math.log((documents.length+1)/(df+1));
+  });
+  const total = weights.reduce((a,b)=>a+b,0) || 1;
+  return documents.map((doc,index)=>{
+    const matches = [];
+    let value = 0;
+    terms.forEach((term,i)=>{
+      const match = doc.has(term) ? term : aliases.get(term)?.find(x=>doc.has(x));
+      if (!match) return;
+      matches.push({term,match});
+      value += weights[i] * (term === match ? 1 : 0.65);
+    });
+    return {index,score:value/total,matches};
+  }).sort((a,b)=>b.score-a.score);
+}
+function decision(ranked) {
+  const [best,second] = ranked;
+  if (!best || best.score<=0 || best.score===second?.score) return null;
+  return best.index;
+}
+
+const corpus={"stack": "A stack removes the latest item first. Push adds an item and pop removes it. Undo history follows LIFO order.", "queue": "A queue processes arrivals in FIFO order. Enqueue at the back and dequeue at the front. A printer serves the oldest job first.", "array": "An array stores elements in contiguous memory. An index provides constant time access.", "hashing": "A hash table maps keys to buckets. A collision occurs when keys share a bucket.", "tree": "A binary search tree stores smaller values in the left subtree and larger values in the right subtree.", "encapsulation": "Encapsulation protects private fields. Public methods control changes to object state."};
+const q=document.querySelector('input'), grid=document.querySelector('section');
+const node=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
+const examples={'Undo an edit':'What could reverse my most recent edit?','Memory':'What stores consecutive items side by side in RAM?','Known miss':'I need to take the newest arrival out first','Off topic':'What is the capital of Kenya?'};
+function update(){
+ const rows=rank(q.value,Object.values(corpus)), best=decision(rows), labels=Object.keys(corpus);
+ document.querySelector('#status').textContent=best===null?'No unique match · Try a more specific term.':'Highest score · '+labels[best];
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(examples[b.textContent]===q.value));
+ grid.replaceChildren();
+ for(const {index,score,matches} of rows){
+ const box=node('article'),title=node('div'),bar=node('i'); if(index===best)box.className='best';
+ title.append(node('b',labels[index]),node('span',score.toFixed(3)));bar.style.width=score*100+'%';
+ box.append(title,bar,node('p',corpus[labels[index]]),node('small',matches.map(x=>x.term===x.match?x.term:x.term+' → '+x.match).join(' · ')||'No matching terms'));grid.append(box)
+ }}
+for(const [label,value] of Object.entries(examples)){const b=node('button',label);b.onclick=()=>{q.value=value;update()};document.querySelector('nav').append(b)}
+q.oninput=update;document.querySelector('button').click()
+</script></html>

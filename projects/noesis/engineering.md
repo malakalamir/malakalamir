@@ -66,7 +66,11 @@ A fixed label beside **Good** can be misleading. The same rating on the same car
 
 The scheduler uses a simplified SM-2 rule. It computes the due timestamp before rounding the interval to three decimal places. One hour appears as 0.042 days in the record. The test checks that the timestamp returned by the API equals the timestamp in SQLite. The UI displays that timestamp in local time.
 
-## When the tutor loses the right passage
+## Search results before and after the change
+
+[Try the offline demo and inspect the search code](search/README.md). I changed the English tutor fallback to compare whole terms and weight rarer words. On 12 additional questions, the expected passage ranked first without a tie in nine cases, up from seven. The original experiment below is the baseline.
+
+### When the tutor loses the right passage
 
 I tested one question about each of six topics, then tried a second set with less direct wording. Both sets searched the same six passages. I disabled the embedding call for this experiment and excluded the shared course library to isolate the keyword fallback.
 
@@ -102,7 +106,7 @@ The chat route waits for the full response. For the original goal of a conversat
 
 ## Verification notes
 
-The main test run passed **545 checks across 72 files** with Node.js 24.24.0. It used a local Chromium executable and a loopback-only workaround because the runner blocked network interface discovery. The separate legacy run passed 46 of 50 checks. The health, note and quiz checks failed when Ollama was unavailable, and their parent workflow also failed. The study session above ran twice with identical JSON output.
+The latest main test run passed **550 checks across 73 files** with Node.js 24.24.0. It used a local Chromium executable and a loopback-only workaround because the runner blocked network interface discovery. The separate legacy run passed 46 of 50 checks. The health, note and quiz checks failed when Ollama was unavailable, and their parent workflow also failed. The original session was repeated with identical results before the ranking change.
 
 The tests cover application behavior. The generated tutor explanations still need a live model review.
 

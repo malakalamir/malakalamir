@@ -11,6 +11,8 @@ A student remembers that a stack is “last in, first out.” Then they push A, 
 
 I recorded the React interface running against our Express API and SQLite with sample study material. The walkthrough follows a flashcard, a two-question quiz and a retry. The tutor is shown separately below. The recording contains no live AI response.
 
+[**Try the lecture search demo**](noesis/search/README.md) · [Inspect the source](noesis/search/lecture-search.cjs)
+
 ## My role
 
 <img align="right" src="noesis/logo.png" width="112" alt="Noēsis glasses and eye logo">
