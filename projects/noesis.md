@@ -53,6 +53,10 @@ The student selects the lecture as the tutor’s source and asks in their own wo
 
 ## Inside the implementation
 
+[**Explore the architecture and rerun the scoring checks**](noesis/engineering.md) · [Recorded API and retrieval results](noesis/study.json)
+
+I tested what happens when a student submits a different answer twice. The API rejected the second choice and preserved the first grade. I also measured how well the keyword search handled questions phrased differently from the lecture.
+
 Our React interface calls a Node.js and Express API. SQLite stores study activity. The tutor retrieves relevant passages from uploaded material to give the model context for a reply.
 
 | Feature | Request | What the server does |

@@ -29,7 +29,7 @@ Can you remember the definition of a stack and still get the first question wron
 
 I named the product, designed its visual identity and first interface in Figma, and worked across the React frontend with my teammates. I took primary responsibility for the **flashcard and quiz backends** and contributed to the AI tutor.
 
-[**Read my case study**](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis.md) · [Watch the demo (1:08)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/demo.mp4) · [Team film (2:09)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/film.mp4)
+[**Read my case study**](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis.md) · [Engineering notes and tests](https://github.com/malakalamir/malakalamir/blob/main/projects/noesis/engineering.md) · [Watch the demo (1:08)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/demo.mp4) · [Team film (2:09)](https://github.com/malakalamir/malakalamir/raw/refs/heads/main/projects/noesis/film.mp4)
 
 ---
 
