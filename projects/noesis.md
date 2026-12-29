@@ -4,12 +4,12 @@
 
 A student remembers that a stack is “last in, first out.” Then they push A, B and C onto a stack and pick **A** as the first item out. That gap between remembering a rule and applying it is where our study assistant gets interesting.
 
-| [Product walkthrough · 1:17](noesis/demo.mp4) | [Team film · 2:09](noesis/film.mp4) |
+| [Product walkthrough · 1:08](noesis/demo.mp4) | [Team film · 2:09](noesis/film.mp4) |
 | --- | --- |
 | [![Quiz feedback in the Noēsis application](noesis/feedback.png)](noesis/demo.mp4) | [![A student surrounded by coursework in the team's animated film](noesis/film.jpg)](noesis/film.mp4) |
-| Follow one mistake from practice to a tutor question. | See the student experience our team imagined in Google Flow. |
+| Watch a student retry the one question they missed. | See the student experience our team imagined in Google Flow. |
 
-The captioned walkthrough uses the React app with sample data, local scheduling and scoring logic, and simulated services. It ends with a drafted question. No live AI response is shown.
+I recorded the React interface running against our Express API and SQLite with sample study material. The walkthrough follows a flashcard, a two-question quiz and a retry. The tutor is shown separately below. The recording contains no live AI response.
 
 ## My role
 
@@ -23,7 +23,7 @@ The captioned walkthrough uses the React app with sample data, local scheduling 
 
 I chose *noēsis*, a Greek word for the act of thinking or understanding, for the moment when an idea clicks. I drew the frames of a pair of glasses to represent knowledge. The eye gives the mark a focal point, and the astrological details bring in the night sky. I wanted the logo to suggest the feeling of finally seeing something clearly.
 
-## One lecture, three ways to study
+## From recall to a second attempt
 
 ### 1. Recall the rule
 
@@ -35,9 +35,15 @@ The student tries to answer from memory, flips the card and rates their recall. 
 
 ![The quiz explains why C comes off the stack first](noesis/feedback.png)
 
-Choosing **A** is a useful mistake. It would be correct for a queue. The quiz explains why **C** comes off the stack first and saves the missed question for review. Now the student has something specific to ask.
+Choosing **A** is a useful mistake. It would be correct for a queue. The quiz explains why **C** comes off the stack first and saves the missed question for review. The student answers the queue question correctly and finishes with 50%.
 
-### 3. Ask about the difference
+### 3. Retry the missed question
+
+![A correct practice answer alongside the saved quiz result](noesis/retry.png)
+
+I added a practice round that draws only from the questions the student missed. This time they choose **C**. The original score stays at 50%, and the separate practice result shows what they learned. Retries stay in the browser and award no extra XP.
+
+### A follow-up for the tutor
 
 ![The tutor with the stacks and queues lecture selected](noesis/tutor.png)
 
@@ -73,6 +79,7 @@ sequenceDiagram
     UI->>API: Finish attempt
     API->>DB: Save score and load missed questions
     API-->>UI: 50% and the stack question
+    UI->>UI: Retry C locally and keep the saved score
 ```
 
 ## Two questions we kept coming back to
